@@ -1,0 +1,147 @@
+{
+  "name": "git-hygiene",
+  "displayName": "Git Hygiene",
+  "description": "Clean up stale branches and protect against dangerous Git operations with automatic backups",
+  "version": "0.1.0",
+  "publisher": "MrMuhammadHamza",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MRMUHAMMADHAMZA/git-hygiene"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["SCM Providers", "Other"],
+  "keywords": ["git", "branch", "cleanup", "safety", "hygiene", "stale"],
+  "activationEvents": ["workspaceContains:.git"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "git-hygiene",
+          "title": "Git Hygiene",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "git-hygiene": [
+        {
+          "id": "gitHygiene.branches",
+          "name": "Branch Health",
+          "icon": "resources/icon.svg"
+        },
+        {
+          "id": "gitHygiene.backups",
+          "name": "Safety Backups",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitHygiene.refresh",
+        "title": "Refresh",
+        "category": "Git Hygiene",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitHygiene.deleteBranch",
+        "title": "Delete Branch",
+        "category": "Git Hygiene",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "gitHygiene.deleteAllMerged",
+        "title": "Delete All Merged Branches",
+        "category": "Git Hygiene",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "gitHygiene.safeReset",
+        "title": "Safe Reset (with backup)",
+        "category": "Git Hygiene"
+      },
+      {
+        "command": "gitHygiene.safeClean",
+        "title": "Safe Clean (with backup)",
+        "category": "Git Hygiene"
+      },
+      {
+        "command": "gitHygiene.restoreBackup",
+        "title": "Restore a Backup",
+        "category": "Git Hygiene"
+      },
+      {
+        "command": "gitHygiene.refreshBackups",
+        "title": "Refresh Backups",
+        "category": "Git Hygiene",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitHygiene.restoreSpecificBackup",
+        "title": "Restore This Backup",
+        "category": "Git Hygiene"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitHygiene.refresh",
+          "when": "view == gitHygiene.branches",
+          "group": "navigation"
+        },
+        {
+          "command": "gitHygiene.deleteAllMerged",
+          "when": "view == gitHygiene.branches",
+          "group": "navigation"
+        },
+        {
+          "command": "gitHygiene.refreshBackups",
+          "when": "view == gitHygiene.backups",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitHygiene.deleteBranch",
+          "when": "viewItem == mergedBranch || viewItem == orphanedBranch || viewItem == staleBranch",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        { "command": "gitHygiene.deleteBranch", "when": "false" },
+        { "command": "gitHygiene.restoreSpecificBackup", "when": "false" },
+        { "command": "gitHygiene.refreshBackups", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Git Hygiene",
+      "properties": {
+        "gitHygiene.staleDaysThreshold": {
+          "type": "number",
+          "default": 30,
+          "description": "Days without a commit before a branch is considered stale"
+        },
+        "gitHygiene.autoRefreshOnFocus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh when VS Code window gains focus"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
